@@ -9,7 +9,7 @@ Live: [youmakesi.github.io/parrot-mode](https://youmakesi.github.io/parrot-mode/
 This repo is the source of truth for the page. Perchance loads one line:
 
 ```html
-<script src="https://youmakesi.github.io/parrot-mode/src/boot/boot.js?v=20261214b" charset="utf-8"></script>
+<script src="https://youmakesi.github.io/parrot-mode/src/boot/boot.js?v=20261214c" charset="utf-8"></script>
 ```
 
 `src/boot/boot.js` checks the host (this Pages site or the official `parrot-mode` generator), sets `window.PARROT_MODE_BASE`, then loads the styles, injects the HTML partials and runs the scripts in order. `index.html` runs the same boot for the standalone Pages site.
@@ -33,4 +33,4 @@ Chat, Polish and Make image use `root.generateText` and `root.generateImage` fro
 
 After any change, bump `?v=` in `src/boot/boot.js` (`VERSION`) and `index.html`, then the Perchance loader line.
 
-The app footer states it is free to reuse under CC0 1.0.
+The app footer is the Sinfinite footer without the music info and the copying or license notices.

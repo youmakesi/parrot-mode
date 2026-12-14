@@ -2,7 +2,7 @@
    Used by both the GitHub Pages index.html and the one-line Perchance loader. */
 (function () {
   "use strict";
-  var VERSION = "20261214b";
+  var VERSION = "20261214c";
   var PAGES_HOST = "youmakesi.github.io";
   var PAGES_PREFIX = "/parrot-mode/";
   var PAGES_URL = "https://youmakesi.github.io/parrot-mode/";
