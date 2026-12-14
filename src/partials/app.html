@@ -1,0 +1,80 @@
+<div id="topbar">
+<h1>🦜 Parrot Mode <span class="sub">static-image voice chat · every reply speaks + records a video clip</span></h1>
+<button id="helpBtn" type="button" title="How to use Parrot Mode" aria-label="How to use">?</button>
+</div>
+<div id="status" role="status">Loading…</div>
+
+<div class="card" id="chatCard">
+<h2>💬 Chat</h2>
+<div id="chatLog" aria-live="polite"></div>
+<div id="gemWarnBanner" hidden role="alert"></div>
+<div class="row" style="display:flex;justify-content:space-between;align-items:center">
+<button id="hiBtn" type="button">👋 Say hi</button>
+<button id="changeVoiceBtn" type="button" title="Open the Voices card to pick a voice"><span id="changeVoiceLabel">🎙️ Change Voice</span><span id="voiceHelpPip" role="button" tabindex="0" aria-label="How Gemini voice acting prompts work" title="How Gemini voice acting prompts work">❔</span></button>
+</div>
+<div id="voiceTipBlurb" hidden>Tip: With a Gemini API key saved, Gemini voices can be prompted to act out any vocal style or emotion! Use the Persona buttons—or in Parrot Mode, put a direction before a colon (e.g., "Read in a deadpan parody voice: your text") to steer the delivery without changing the spoken words.<div class="tipPlayRow"><button id="voiceTipPlayBtn" type="button" title="Hear a Gemini voice acting sample">🔊 Read for me</button></div><audio id="voiceTipAudio" src="src/assets/audio/voice-tip-sample.mp3" preload="none"></audio></div>
+<div style="height:8px"></div>
+<textarea id="chatInput" maxlength="500" rows="2" placeholder="Chat message..."></textarea>
+<div class="row" style="margin-top:8px">
+<button id="sendBtn" type="button" class="gold">Send</button>
+<span class="modeRow" role="radiogroup" aria-label="Mode">
+<label><input type="radio" name="mode" id="modeChat" checked> Chat</label>
+<label><input type="radio" name="mode" id="modeParrot"> 🦜 Parrot</label>
+</span>
+<span class="pitchInline" title="Playback pitch — drag to dial up or down, tap Pitch to reset to 1.00x">
+<label id="pitchLabel" for="pitchRange">Pitch</label>
+<input type="range" id="pitchRange" min="0.80" max="1.25" step="0.05" value="1.00" aria-label="Voice pitch">
+<span id="pitchVal">1.00x</span>
+</span>
+</div>
+<div class="personaRow" id="personaRow" role="group" aria-label="Chat persona">
+<button type="button" data-persona="wingman" class="on" title="Witty improvisational banter and deadpan tech escalation">😎 Wingman</button>
+<button type="button" data-persona="hype" title="High-energy motivational announcer and ride-or-die hype man">🔥 Hype</button>
+<button type="button" data-persona="retro82" title="Deadpan 1982 retro mainframe logic">💾 80s Bot</button>
+<button type="button" data-persona="roast" title="Playful light-hearted comedy roast and sharp comebacks">🍖 Roast</button>
+<button type="button" data-persona="custom" title="Type your own persona">✏️ Custom</button>
+</div>
+<div id="personaCustomWrap" hidden>
+<input type="text" id="personaCustomInput" maxlength="500" autocomplete="off" placeholder="Type your own persona — e.g. sleepy pirate chef who only speaks in compliments…" aria-label="Custom persona">
+</div>
+<div class="note">The Chat / Parrot toggle handles verbatim parrot echo (up to ~4000 chars, no AI reply). The Pitch slider next to it dials playback pitch in either mode, while the Persona Easy Buttons set the chat personality and vocal acting style.</div>
+</div>
+
+<div class="card" id="imageCard">
+<canvas id="stage" width="1080" height="1080" aria-label="Parrot Mode portrait"></canvas>
+<div style="height:10px"></div>
+<h2>🖼️ Image</h2>
+<div class="row">
+<button id="uploadBtn" type="button">📤 Upload photo</button>
+<button id="resetBtn" type="button">✨ Default card</button>
+</div>
+<div style="height:8px"></div>
+<textarea id="picPrompt" maxlength="2000">front-facing portrait, soft light, warm smile</textarea>
+<div id="picTok">0 / 475 tokens</div>
+<div class="row" style="margin-top:6px">
+<button id="polishBtn" type="button">🪄 Polish</button>
+<button id="makeBtn" type="button" class="gold">🖼️ Make image</button>
+</div>
+<div class="note" id="picNote"></div>
+</div>
+
+<div class="card" id="voiceCard">
+<button class="cardHead" id="voiceHead" type="button" aria-expanded="false" aria-controls="voiceBody" title="Show or hide voices">
+<h2>🎙️ Voice</h2><span class="chev" id="voiceChev">▸</span>
+</button>
+<div id="voiceBody" hidden>
+<div id="voiceGrid" role="group" aria-label="Voice pads"></div>
+<select id="voiceSel" title="Chat voice — device voices play live only, no video clips"></select>
+<div class="row">
+<span id="gemini-live-state" class="keypill" role="status" title="Green while a Gemini key is saved">⚪ No key</span>
+<input type="text" id="gemini-key-input" autocomplete="off" data-1p-ignore="true" data-lpignore="true" data-bwignore="true" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="Gemini API key" placeholder="Paste your free-tier API key here..." style="flex:1;min-width:0">
+<button id="save-gemini-key" type="button" title="Verify and save the key on this device">Save</button>
+<button id="gemTestBtn" type="button" title="Speak a short test line with the Gemini voice">🔊 Test</button>
+<button id="clear-gemini-key" type="button" title="Delete the saved key">Clear</button>
+<button id="stopBtn" type="button">⏹ Stop</button>
+</div>
+<div class="note" id="voiceNote">Built-in voices record video clips · <b>live</b> device voices play only, no clip.</div>
+<div class="note" id="gemHelp">🔑 <b>Gemini voices need a free key.</b> Built-in voices (Heart, Robot…) are free — no key needed. To unlock Gemini Aoede/Kore: 1) open <a href="https://aistudio.google.com/api-keys" target="_blank" rel="noopener noreferrer">Google AI Studio</a>, 2) tap <i>Get API key → Create API key</i> (free), 3) paste it in the box above. The key stays saved on this device only.</div>
+</div>
+</div>
+

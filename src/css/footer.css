@@ -1,0 +1,10 @@
+footer{width:100%;max-width:440px;margin:8px 0 0;color:#94a3b8;font-size:11px;line-height:1.6}
+footer a{color:#38bdf8}
+#tgFloatBtn{position:fixed;right:16px;bottom:calc(20px + env(safe-area-inset-bottom,0px));width:52px;height:52px;border-radius:50%;background:linear-gradient(145deg,#2AABEE,#1d94d1);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.45),0 2px 8px rgba(34,158,217,.35);z-index:60;transition:transform .18s ease,box-shadow .18s ease,filter .18s ease;text-decoration:none}
+#tgFloatBtn:hover{transform:scale(1.08);filter:brightness(1.08);box-shadow:0 8px 22px rgba(0,0,0,.5),0 2px 10px rgba(34,158,217,.45)}
+#tgFloatBtn:active{transform:scale(.95)}
+#tgFloatBtn:focus-visible{outline:2px solid #7dd3fc;outline-offset:3px}
+#tgFloatBtn svg{width:25px;height:25px;display:block;fill:#fff}
+@media (max-width:520px){body{padding-bottom:88px}#tgFloatBtn{right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px))}}
+@media (prefers-reduced-motion:reduce){#tgFloatBtn{transition:none}}
+[hidden]{display:none!important}

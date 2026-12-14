@@ -1,0 +1,12 @@
+generateText = {import:ai-text-plugin}
+generateImage = {import:text-to-image-plugin}
+kv = {import:kv-plugin}
+
+$meta
+  title = Parrot Mode
+  shortTitle = Parrot Mode
+  image = https://user.uploads.dev/file/255ae23429dcfa787d249ad94ead8898.jpg
+  icon = https://user.uploads.dev/file/255ae23429dcfa787d249ad94ead8898.jpg
+  description = Static-image voice chat. Pick a voice, chat or paste a script in Parrot mode, and download every spoken reply.
+  header
+    mode = minimal

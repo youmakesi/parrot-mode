@@ -1,0 +1,25 @@
+#chatLog{max-height:300px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;background:#0f172a;border:1px solid #334155;border-radius:12px;padding:10px;margin-bottom:8px}
+.msg .who{font-size:11px;color:#94a3b8;margin-bottom:2px}
+.msg .txt{white-space:pre-wrap;word-break:break-word;font-size:13px}
+.msg-you{text-align:right}
+.msg-you .txt{background:#334155;border-radius:12px;padding:8px 10px;display:inline-block;text-align:left}
+.msg-bot .txt{background:#1e293b;border:1px solid #334155;border-radius:12px;padding:8px 10px;display:inline-block}
+.takeRow{display:flex;gap:8px;align-items:center;margin-top:6px}
+.takeRow button{min-height:40px;font-size:12px}
+.takeHint{font-size:11px;opacity:.7}
+.note{font-size:11px;opacity:.85;color:#94a3b8}
+.note a{color:#38bdf8}
+#picTok{font-size:11px;color:#94a3b8;margin-top:4px}
+#changeVoiceBtn{position:relative}
+#voiceHelpPip{position:absolute;top:-6px;right:-6px;width:18px;height:18px;border-radius:50%;background:#1e293b;border:1px solid #38bdf8;font-size:11px;line-height:16px;text-align:center;cursor:pointer;user-select:none;-webkit-user-select:none}
+#voiceTipBlurb{margin-top:6px;background:#1e293b;border:1px solid #38bdf8;border-radius:12px;padding:8px 10px;font-size:11px;line-height:1.5;color:#cbd5e1;text-align:left}
+.tipPlayRow{margin-top:8px;display:flex;gap:8px}
+#voiceTipPlayBtn{min-height:36px;padding:6px 14px;font-size:11px}
+.modeRow{display:flex;gap:12px;align-items:center;font-size:12px;margin-top:8px}
+.modeRow label{display:flex;gap:6px;align-items:center;cursor:pointer}
+.personaRow{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.personaRow button{min-height:34px;padding:6px 12px;font-size:11px;border-radius:999px;background:#0f172a;border:1px solid #334155;color:#94a3b8;font-weight:700}
+.personaRow button.on{background:#38bdf8;border-color:#38bdf8;color:#0f172a;box-shadow:0 0 10px rgba(56,189,248,.45)}
+.personaRow.dim{opacity:.4;pointer-events:none}
+#personaCustomWrap{margin-top:6px}
+#personaCustomInput{width:100%;min-height:40px}
