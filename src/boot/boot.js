@@ -2,7 +2,7 @@
    Used by both the GitHub Pages index.html and the one-line Perchance loader. */
 (function () {
   "use strict";
-  var VERSION = "20261214a";
+  var VERSION = "20261214b";
   var PAGES_HOST = "youmakesi.github.io";
   var PAGES_PREFIX = "/parrot-mode/";
   var PAGES_URL = "https://youmakesi.github.io/parrot-mode/";
@@ -26,7 +26,8 @@
     "src/js/gm.js",
     "src/js/gc-voices.js",
     "src/js/gc.js",
-    "src/js/ui-toggles.js"
+    "src/js/ui-toggles.js",
+    "src/js/github-mode.js"
   ];
 
   function hostOf(x) { try { return new URL(x).hostname; } catch (e) { return ""; } }
