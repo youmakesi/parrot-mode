@@ -7,7 +7,10 @@
 #pmFooter .pmFooterRuleInner{border:0;border-top:1px solid #444;margin:8px 0}
 #pmFooter .pmFooterCoderBtn{min-height:0;background:#38A169;color:#fff;padding:12px 20px;border:none;border-radius:5px;cursor:pointer;font-size:12px;font-weight:400}
 #pmFooter .pmFooterCoderBtn a{color:#fff;text-decoration:none}
-#pmFooter .pmFooterFine{display:inline-block;color:#999;font-size:11px}
+/* Perchance loads normalize.css, which sets sub{line-height:0;position:relative;bottom:-.25em}.
+   Keep the sub inline like Sinfinite (an inline-block collapses to 0 height there and its lines overlap)
+   and reset the normalize rules so both hosts render the same. */
+#pmFooter .pmFooterFine{display:inline;position:static;line-height:normal;vertical-align:baseline;color:#999;font-size:11px}
 #pmFooter .pmFooterLinks{font-size:12px;font-weight:400;margin:1rem 0 0;color:#999}
 #pmFooter .pmFooterLinks a{color:#38bdf8}
 #tgFloatBtn{position:fixed;right:16px;bottom:calc(20px + env(safe-area-inset-bottom,0px));width:52px;height:52px;border-radius:50%;background:linear-gradient(145deg,#2AABEE,#1d94d1);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.45),0 2px 8px rgba(34,158,217,.35);z-index:60;transition:transform .18s ease,box-shadow .18s ease,filter .18s ease;text-decoration:none}
