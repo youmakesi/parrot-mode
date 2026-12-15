@@ -2,7 +2,7 @@
    Used by both the GitHub Pages index.html and the one-line Perchance loader. */
 (function () {
   "use strict";
-  var VERSION = "20261214d";
+  var VERSION = "20261214e";
   var PAGES_HOST = "youmakesi.github.io";
   var PAGES_PREFIX = "/parrot-mode/";
   var PAGES_URL = "https://youmakesi.github.io/parrot-mode/";
@@ -20,8 +20,9 @@
     "src/partials/help.html",
     "src/partials/footer.html"
   ];
-  /* classic scripts sharing window globals; load order matters: gv, gm, gc-voices, gc, ui-toggles */
+  /* classic scripts sharing window globals; load order matters: safety-filter, gv, gm, gc-voices, gc, ui-toggles */
   var SCRIPTS = [
+    "src/js/safety-filter.js",
     "src/js/gv.js",
     "src/js/gm.js",
     "src/js/gc-voices.js",

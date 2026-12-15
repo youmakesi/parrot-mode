@@ -20,7 +20,7 @@ main.pjs                Perchance lists panel (stays in Perchance)
 src/boot/boot.js        host gate + loader
 src/css/                base, components, overlays, footer
 src/partials/           app, help, footer markup
-src/js/                 gv (voices) → gm (stage, recorder) → gc-voices (voice UI, Gemini TTS) → gc (chat) → ui-toggles
+src/js/                 safety-filter (SFW word filter, same list as Sinfinite) → gv (voices) → gm (stage, recorder) → gc-voices (voice UI, Gemini TTS) → gc (chat) → ui-toggles
 src/assets/             parrot artwork and audio
 docs/                   original Perchance file notes
 ```

@@ -147,6 +147,7 @@ picPrompt.addEventListener("input", syncPicTok);
 syncPicTok();
 polishBtn.addEventListener("click", async function () {
   var raw = fluxSplitMain(picPrompt.value || "");
+  try { if (typeof sanitizePrompt === "function") raw = sanitizePrompt(raw, { attire: false }).text; } catch (eSF3) {}
   if (!raw) { picMsg("Type a face idea above first."); return; }
   if (typeof root === "undefined" || !root.generateText) { picPrompt.value = fluxBuild(raw, fluxLocalRehash(raw)).slice(0, 2000); syncPicTok(); picMsg("Polished locally."); return; }
   polishBtn.disabled = true;
@@ -157,14 +158,18 @@ polishBtn.addEventListener("click", async function () {
     var main = fluxSplitMain(String((mRes && mRes.generatedText !== undefined) ? mRes.generatedText : mRes).trim()) || raw;
     var rRes = await root.generateText({ instruction: "Rephrase this image description using DIFFERENT synonyms with the SAME meaning, same comma-separated style, same subjects and details, no new objects, no quotation marks, no parentheses, no trailing period. DESCRIPTION: " + main.slice(0, 800) });
     var reh = fluxStrip(String((rRes && rRes.generatedText !== undefined) ? rRes.generatedText : rRes).trim()) || fluxLocalRehash(main);
-    picPrompt.value = fluxBuild(main, reh).slice(0, 2000);
-    syncPicTok(); picMsg("");
+    var polished = fluxBuild(main, reh).slice(0, 2000);
+    try { if (typeof sanitizePrompt === "function") { var __sfp = sanitizePrompt(polished); polished = __sfp.text; if (__sfp.changed) picMsg(SAFETY_CORRECTED_MSG); } } catch (eSF4) {}
+    picPrompt.value = polished;
+    syncPicTok(); if (!picNote || picNote.textContent !== SAFETY_CORRECTED_MSG) picMsg("");
   } catch (e) { picMsg("Polish failed — kept your text."); }
   polishBtn.disabled = false; polishBtn.textContent = old;
 });
 makeBtn.addEventListener("click", async function () {
   if (typeof root === "undefined" || !root.generateImage) { picMsg("Picture maker is not loaded."); return; }
-  var fit = trimToTokens(picPrompt.value || "front-facing portrait, soft light", PIC_TOKEN_TOTAL);
+  var pTxt = picPrompt.value || "front-facing portrait, soft light";
+  try { if (typeof sanitizePrompt === "function") { var __sfm = sanitizePrompt(pTxt); pTxt = __sfm.text; if (__sfm.changed) { picPrompt.value = pTxt; syncPicTok(); picMsg(SAFETY_CORRECTED_MSG); } } } catch (eSF5) {}
+  var fit = trimToTokens(pTxt, PIC_TOKEN_TOTAL);
   if (fit.trimmed) { picPrompt.value = fit.text; syncPicTok(); }
   makeBtn.disabled = true;
   var old = makeBtn.textContent, secs = 0;

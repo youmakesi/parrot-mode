@@ -191,6 +191,7 @@ function buildPrompt() {
   }).join("\n");
   var persona = PERSONAS.wingman;
   try { persona = getPersonaInstruction(); CHAT_PERSONA = persona; } catch (eP) { persona = CHAT_PERSONA; }
+  try { if (typeof sanitizePrompt === "function") persona = sanitizePrompt(persona, { attire: false }).text; } catch (eSF6) {}
   return persona + "\n\nConversation so far:\n" + (hist || "(none yet)") + "\n\nTASK: Write Parrot's next reply to the visitor's last message as one spoken paragraph (3-5 sentences, plain words only). Output ONLY the reply.";
 }
 async function speakText(text, entry, fileName) {
@@ -351,6 +352,7 @@ async function sendChat() {
   var cap = parrotMode ? PARROT_MAX : 500;
   var text = (chatInput.value || "").trim().slice(0, cap);
   if (!text) { try { chatInput.focus(); } catch (e) {} return; }
+  try { if (typeof sanitizePrompt === "function") { var __scu = sanitizePrompt(text, { attire: false }); if (__scu.changed) { text = __scu.text; status(SAFETY_CORRECTED_MSG); } } } catch (eSF) {}
   if (parrotMode) { await sendParrot(text); return; }
   if (typeof root === "undefined" || !root.generateText) { status("Chat needs the ai-text-plugin import."); return; }
   sendBtn.disabled = true;
@@ -371,6 +373,7 @@ async function sendChat() {
     });
     var raw = (res && res.generatedText !== undefined) ? res.generatedText : String(res);
     var reply = String(raw).replace(/^Parrot:\s*/, "").replace(/\n?(You|Parrot):\s*$/, "").trim().slice(0, 900) || "...";
+    try { if (typeof sanitizePrompt === "function") { var __scr = sanitizePrompt(reply, { attire: false }); if (__scr.changed) { reply = __scr.text; status(SAFETY_CORRECTED_MSG); } } } catch (eSF2) {}
     chatHistory.push({ role: "bot", text: reply });
     if (entryBody) entryBody.textContent = reply;
     await speakText(reply, entry, chatFileBase("chat"));
