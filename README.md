@@ -9,7 +9,7 @@ Live: [youmakesi.github.io/parrot-mode](https://youmakesi.github.io/parrot-mode/
 This repo is the source of truth for the page. Perchance loads one line:
 
 ```html
-<script src="https://youmakesi.github.io/parrot-mode/src/boot/boot.js?v=20261214d" charset="utf-8"></script>
+<script src="https://youmakesi.github.io/parrot-mode/src/boot/boot.js?v=20261214g" charset="utf-8"></script>
 ```
 
 `src/boot/boot.js` checks the host (this Pages site or the official `parrot-mode` generator), sets `window.PARROT_MODE_BASE`, then loads the styles, injects the HTML partials and runs the scripts in order. `index.html` runs the same boot for the standalone Pages site.

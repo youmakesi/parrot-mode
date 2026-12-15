@@ -2,7 +2,7 @@
    Used by both the GitHub Pages index.html and the one-line Perchance loader. */
 (function () {
   "use strict";
-  var VERSION = "20261214f";
+  var VERSION = "20261214g";
   var PAGES_HOST = "youmakesi.github.io";
   var PAGES_PREFIX = "/parrot-mode/";
   var PAGES_URL = "https://youmakesi.github.io/parrot-mode/";
@@ -130,11 +130,55 @@
     } catch (e) {}
   });
 
+  /* On Perchance the footer, the Telegram button and the GitHub badge live in the generator's own
+     HTML panel, so the footer partial is not injected there. Its hidden #chatEl audio and #filePick
+     input are functional (gm.js reads them while loading), so only those two are still injected.
+     GitHub Pages keeps injecting the whole partial. */
+  var ON_PERCHANCE = (gate.where === "perchance");
+  var KEEP_IDS = { chatEl: 1, filePick: 1 };
+  function functionalOnly(parts) {
+    var foot = parts[parts.length - 1];
+    var tpl = document.createElement("template");
+    tpl.innerHTML = foot;
+    var keep = Array.prototype.filter.call(tpl.content.children, function (el) { return KEEP_IDS[el.id]; });
+    return parts.slice(0, -1).join("") + keep.map(function (el) { return el.outerHTML; }).join("\n") + "\n";
+  }
+  /* the panel markup is parsed after this script tag, so it sits above the injected app; move it
+     below the app in its original order: rule, footer, <br>, Telegram button, GitHub badge */
+  function placePanelFooter() {
+    try {
+      var body = document.body;
+      var foot = document.getElementById("pmFooter");
+      var rule = document.querySelector("hr.pmFooterRule");
+      var tg = document.getElementById("tgFloatBtn");
+      var gb = document.getElementById("ghBadge");
+      var seq = [];
+      if (rule && rule.parentNode === body) seq.push(rule);
+      if (foot && foot.parentNode === body) {
+        seq.push(foot);
+        var n = foot.nextElementSibling;
+        if (n && n.tagName === "BR") seq.push(n);
+      }
+      if (tg && tg.parentNode === body) seq.push(tg);
+      if (gb && gb.parentNode === body) seq.push(gb);
+      if (!seq.length) return;
+      var tail = Array.prototype.slice.call(body.children, body.children.length - seq.length);
+      if (seq.every(function (el, i) { return tail[i] === el; })) return;
+      seq.forEach(function (el) { body.appendChild(el); });
+    } catch (e) {}
+  }
+
   var partsP = Promise.all(PARTIALS.map(getText));
   Promise.all(STYLES.map(loadCss)).then(function () { return partsP; }).then(function (parts) {
-    document.body.insertAdjacentHTML("beforeend", rebase(corsMedia(parts.join(""))));
+    var html = ON_PERCHANCE ? functionalOnly(parts) : parts.join("");
+    document.body.insertAdjacentHTML("beforeend", rebase(corsMedia(html)));
     /* async=false scripts download in parallel but execute in list order */
     return Promise.all(SCRIPTS.map(loadJs));
+  }).then(function () {
+    if (!ON_PERCHANCE) return;
+    placePanelFooter();
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", placePanelFooter);
+    window.addEventListener("load", placePanelFooter);
   }).catch(function (e) { try { console.error("Parrot Mode boot failed", e); } catch (e2) {} }).then(function () {
     clearTimeout(revealTimer);
     try { requestAnimationFrame(function () { requestAnimationFrame(reveal); }); } catch (e) { reveal(); }
